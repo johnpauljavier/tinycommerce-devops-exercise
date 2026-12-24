@@ -1,0 +1,31 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry
+.vault_pass
+.vault_password
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# SSH private keys
+*.pem
+*.key
+
+# Temporary files
+*.bak
+*.tmp
+*~

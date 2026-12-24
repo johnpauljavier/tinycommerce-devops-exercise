@@ -1,0 +1,35 @@
+- name: Configure TinyCommerce application
+  hosts: app
+  become: true
+
+  vars_files:
+    - group_vars/app/vault.yml
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Create TinyCommerce configuration directory
+      ansible.builtin.file:
+        path: /etc/tinycommerce
+        state: directory
+        owner: root
+        group: root
+        mode: '0750'
+
+    - name: Deploy application environment
+      ansible.builtin.template:
+        src: templates/app.env.j2
+        dest: /etc/tinycommerce/app.env
+        owner: root
+        group: root
+        mode: '0600'
+      notify: Restart TinyCommerce
+
+  handlers:
+    - name: Restart TinyCommerce
+      ansible.builtin.service:
+        name: tinycommerce
+        state: restarted
