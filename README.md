@@ -149,3 +149,5 @@ See [NOTES.md](NOTES.md) for the technical review findings and remediation detai
 ## Assessment Scope
 
 This repository represents infrastructure and configuration automation work for the technical exercise. Static validation does not establish that the application has been successfully deployed or tested on AWS.
+
+CI pipeline validation is performed through GitHub Actions pull requests.
