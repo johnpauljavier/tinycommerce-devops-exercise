@@ -23,6 +23,7 @@ I would inspect the Nginx service and recent logs:
 sudo systemctl status nginx
 sudo journalctl -u nginx --since "30 minutes ago"
 sudo nginx -t
+curl -I http://localhost
 
 I would also inspect the application service, its logs, and relevant system resources. I would look for connection errors, upstream timeouts, configuration problems, resource exhaustion, or unexpected process restarts. I would avoid restarting services before collecting relevant evidence.
 
